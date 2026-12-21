@@ -11,6 +11,10 @@ public class EvenNumbersUsingStream {
         );
 
         // Write your Stream API logic here
+        List<Integer> evenNumbers = numbers.stream()
+                .filter(x -> x % 2 == 0)
+                .collect(Collectors.toList());
+        System.out.println("Even Numbers: " + evenNumbers);
 
     }
 }
