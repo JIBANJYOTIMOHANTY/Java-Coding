@@ -65,11 +65,12 @@ public class HighestPaidEmployeeByDepartment {
                                                 Employee::getDepartment,
                                                 LinkedHashMap::new,
                                                 Collectors.collectingAndThen(
-                                                    Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary)),
+                                                    Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary)), 
                                                     Optional::orElseThrow
                                                 )
-                                            )
-                                        );
+                                            ));
+
         System.out.println(map);
+                                        
     }
 }
