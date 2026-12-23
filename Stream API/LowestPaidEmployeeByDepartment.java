@@ -60,14 +60,21 @@ public class LowestPaidEmployeeByDepartment {
         // Write your Stream API logic here
 
         Map<String, Employee> map = employees.stream()
-                                            .collect(
-                                                Collectors.groupingBy(
-                                                    Employee::getDepartment,
-                                                    LinkedHashMap::new,
-                                                    Collectors.collectingAndThen(
-                                                            Collectors.minBy(Comparator.comparingDouble(Employee::getSalary)), Optional::orElseThrow)
-                                                )
-                                            );
-        System.out.println(map);
+                                        .collect(
+                                            Collectors.groupingBy(
+                                                Employee::getDepartment,
+                                                LinkedHashMap::new,
+                                                Collectors.collectingAndThen(
+                                                    Collectors.minBy(Comparator.comparingDouble(Employee::getSalary)), Optional::orElseThrow)
+                                            )
+                                        );
+
+        System.out.println(map+"\n");
+
+        map.forEach(
+            (dept, data) -> {
+                System.out.println(dept + " -> " + data);
+            }
+        );
     }
 }
